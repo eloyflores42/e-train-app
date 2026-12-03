@@ -79,7 +79,10 @@
     .badge-vencido { background: var(--danger); color: #fff; }
     .badge-club { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid #3b82f6; }
     .badge-grupo { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; border: 1px solid #a855f7; }
+    .badge-plan { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid #f59e0b; }
     
+    .plan-banner { background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.45); border-left: 4px solid var(--warning); border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+
     .coach-notes { background: rgba(59, 130, 246, 0.1); border-left: 4px solid var(--primary); padding: 10px 12px; border-radius: 0 8px 8px 0; margin: 10px 0; font-size: 0.92rem; color: var(--text); line-height: 1.4; }
     .coach-notes strong { color: var(--primary); display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; }
     .rutina-header { display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding: 4px 0; user-select: none; }
@@ -268,6 +271,7 @@
                 <span id="perfilEdadBadge" class="badge hidden" style="background:var(--primary);">-- años</span>
                 <span id="perfilClubBadge" class="badge badge-club hidden">🏢 --</span>
                 <span id="perfilGrupoBadge" class="badge badge-grupo hidden">👟 --</span>
+                <span id="perfilPlanBadge" class="badge badge-plan hidden">⭐ --</span>
               </div>
               <p id="perfilEmailText" style="font-size: 0.9rem; color: var(--muted); margin-top: 2px;"></p>
             </div>
@@ -460,6 +464,13 @@
       <section id="tab-pagos" class="hidden">
         <div class="card">
           <h2>Estado de tu Membresía</h2>
+          <div id="pagosPlanBanner" class="plan-banner hidden">
+            <div>
+              <div style="font-size: 0.78rem; color: #fcd34d; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">⭐ Plan de Entrenamiento Activo</div>
+              <div id="pagosPlanNombre" style="font-size: 1.15rem; font-weight: 800; color: var(--text); margin-top: 2px;">--</div>
+            </div>
+            <span class="badge badge-plan">Plan Actual</span>
+          </div>
           <div class="help-text">
             💳 Aquí puedes verificar el historial de tus cuotas mensuales, su estado actual y la fecha de próximo vencimiento.
           </div>
@@ -545,7 +556,7 @@
     const hoyInit = new Date();
     const state = {
       perfil: { 
-        email: "", nombre: "", pin: "", dni: "", fechaNac: "", club: "", grupo: "", vam: "", fcr: 52, fcmax: 188, cooperMetros: 2800,
+        email: "", nombre: "", pin: "", dni: "", fechaNac: "", club: "", grupo: "", plan: "", vam: "", fcr: 52, fcmax: 188, cooperMetros: 2800,
         celular: "", emergencia: "", direccion: "", obraSocial: "", clinica: "", sangre: "", donante: "", alergias: "",
         objetivo: "", tipoCiclo: "mensual", inicioCiclo: "", finCiclo: "",
         ultimoTestVamDist: "", ultimoTestCooperDist: ""
@@ -800,6 +811,7 @@
           fechaNac: formatSimpleDate(p["Fecha de Nacimiento"] || p["Fecha Nacimiento"]),
           club: p["Club"] || p["Institución"] || "",
           grupo: p["Grupo"] || p["Grupo de Trabajo"] || "",
+          plan: p["Plan"] || p["Plan de Entrenamiento"] || "",
           vam: vamExtraida > 0 ? vamExtraida : "",
           fcr: parseNum(p["FCR (Reposo)"] || p["FC Reposo"], 52),
           fcmax: parseNum(p["FCmáx"] || p["FC Max"], 188),
@@ -1003,6 +1015,27 @@
         badgeGrupo.classList.add("hidden");
       }
 
+      const badgePlan = document.getElementById("perfilPlanBadge");
+      if (badgePlan) {
+        if (state.perfil.plan) {
+          badgePlan.textContent = `⭐ ${state.perfil.plan}`;
+          badgePlan.classList.remove("hidden");
+        } else {
+          badgePlan.classList.add("hidden");
+        }
+      }
+
+      const pagosPlanBanner = document.getElementById("pagosPlanBanner");
+      const pagosPlanNombre = document.getElementById("pagosPlanNombre");
+      if (pagosPlanBanner && pagosPlanNombre) {
+        if (state.perfil.plan) {
+          pagosPlanNombre.textContent = state.perfil.plan;
+          pagosPlanBanner.classList.remove("hidden");
+        } else {
+          pagosPlanBanner.classList.add("hidden");
+        }
+      }
+
       document.getElementById("inputVAM").value = state.perfil.vam || "";
       document.getElementById("inputFCR").value = state.perfil.fcr;
       document.getElementById("inputFCMax").value = state.perfil.fcmax;
@@ -1090,8 +1123,10 @@
     }
 
     async function guardarPerfilEnSheets(testObj, botonId) {
-      syncSeguroAtleta(); const btn = document.getElementById(botonId); const txt = btn ? btn.textContent : "";
-      if(btn){ btn.disabled = true; btn.textContent = "Guardando..."; }
+      syncSeguroAtleta();
+      const btn = document.getElementById(botonId);
+      const txt = btn ? btn.textContent : "";
+      if (btn) { btn.disabled = true; btn.textContent = "Guardando..."; }
       try {
         const payload = { 
           action: "updateAtleta", email: state.perfil.email, dni: state.perfil.dni, pin: state.perfil.pin, fechaNac: state.perfil.fechaNac, 
@@ -1099,10 +1134,19 @@
           celular: state.perfil.celular, emergencia: state.perfil.emergencia, direccion: state.perfil.direccion, obraSocial: state.perfil.obraSocial,
           clinica: state.perfil.clinica, sangre: state.perfil.sangre, donante: state.perfil.donante, alergias: state.perfil.alergias, nuevoTest: testObj 
         };
-        await fetch(getApiUrl(), { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+        const res = await fetch(getApiUrl(), { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+        const json = await res.json();
+        if (json.status !== "success") {
+          alert("❌ Error al guardar: " + (json.message || "Error desconocido"));
+          if (btn) { btn.textContent = txt; btn.disabled = false; }
+          return;
+        }
         localStorage.setItem("etrain_pin", state.perfil.pin);
-        if(btn){ btn.textContent = "✔ Guardado"; setTimeout(() => { btn.textContent = txt; btn.disabled = false; }, 2000); }
-      } catch (err) { if(btn){ btn.textContent = "Error"; btn.disabled = false; } }
+        if (btn) { btn.textContent = "✔ Guardado"; setTimeout(() => { btn.textContent = txt; btn.disabled = false; }, 2000); }
+      } catch (err) {
+        alert("❌ Error de conexión al guardar.");
+        if (btn) { btn.textContent = "Error"; btn.disabled = false; }
+      }
     }
 
     async function guardarDatosPersonales() {
