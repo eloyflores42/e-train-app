@@ -59,6 +59,7 @@
     .badge-muted { background: rgba(148, 163, 184, 0.15); color: var(--muted); border: 1px solid var(--border); }
     .badge-club { background: rgba(59, 130, 246, 0.18); color: #93c5fd; border: 1px solid #3b82f6; }
     .badge-grupo { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; border: 1px solid #a855f7; }
+    .badge-plan { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid #f59e0b; }
 
     .coach-notes { background: rgba(59, 130, 246, 0.1); border-left: 4px solid var(--primary); padding: 8px 10px; border-radius: 0 6px 6px 0; margin-bottom: 10px; font-size: 0.88rem; color: var(--text); }
     .bloque-item-admin { background: #152033; border: 1px solid var(--border); border-radius: 6px; padding: 10px; margin-top: 6px; font-size: 0.9rem; }
@@ -383,7 +384,7 @@
             </div>
 
             <div class="grid-3" style="margin-bottom: 6px;">
-              <div><input type="text" id="buscadorAlumnosInput" placeholder="🔎 Buscar nombre, email, club..." oninput="renderizarListadoAlumnos()" style="margin-bottom:0;" /></div>
+              <div><input type="text" id="buscadorAlumnosInput" placeholder="🔎 Buscar nombre, email, club, plan..." oninput="renderizarListadoAlumnos()" style="margin-bottom:0;" /></div>
               <div><select id="filtroAlumnosClub" onchange="renderizarListadoAlumnos()" style="margin-bottom:0;"><option value="">🏢 Todos los Clubes</option></select></div>
               <div><select id="filtroAlumnosGrupo" onchange="renderizarListadoAlumnos()" style="margin-bottom:0;"><option value="">👟 Todos los Grupos</option></select></div>
             </div>
@@ -500,14 +501,18 @@
             <div><label>Fecha de Nacimiento</label><input type="date" id="nuevoFechaNac"></div>
             <div><label>Celular (Sin puntos)</label><input type="tel" id="nuevoCelular" placeholder="Ej: 2235947122"></div>
           </div>
-          <div class="grid-2">
+          <div class="grid-3">
             <div>
               <label>Club / Entidad</label>
-              <input type="text" id="nuevoClub" list="listaClubesSugeridos" placeholder="Ej: Oxígeno / RunClub / Particular">
+              <input type="text" id="nuevoClub" list="listaClubesSugeridos" placeholder="Ej: Oxígeno / RunClub">
             </div>
             <div>
               <label>Grupo de Trabajo / Ritmo</label>
-              <input type="text" id="nuevoGrupo" list="listaGruposSugeridos" placeholder="Ej: Grupo A / 10K / Inicial / Adaptado">
+              <input type="text" id="nuevoGrupo" list="listaGruposSugeridos" placeholder="Ej: Grupo A / 10K / Base">
+            </div>
+            <div>
+              <label>Plan de Entrenamiento</label>
+              <input type="text" id="nuevoPlan" list="listaPlanesSugeridos" placeholder="Ej: E-RUN / E-TRAIN PRO">
             </div>
           </div>
           <button class="btn btn-success" onclick="crearAtleta()">💾 Registrar Nuevo Atleta</button>
@@ -571,14 +576,14 @@
             </div>
 
             <div style="border-top: 1px solid var(--border); padding-top: 14px;">
-              <h3 style="font-size:1rem; color:var(--accent); margin-bottom:10px; text-transform:uppercase;">📋 Datos Personales, Club, Grupo y Ficha Médica</h3>
+              <h3 style="font-size:1rem; color:var(--accent); margin-bottom:10px; text-transform:uppercase;">📋 Datos Personales, Club, Grupo, Plan y Ficha Médica</h3>
               <div class="grid-4">
                 <div><label>Nombre y Apellido</label><input type="text" id="fichaNombre"></div>
                 <div><label>DNI (Documento)</label><input type="number" id="fichaDNI"></div>
                 <div><label>Fecha de Nacimiento</label><input type="date" id="fichaFechaNac" onchange="actualizarVistaEdadEnVivo()"></div>
                 <div><label>PIN de Acceso</label><input type="text" id="fichaPin"></div>
               </div>
-              <div class="grid-2">
+              <div class="grid-3">
                 <div>
                   <label>Club / Entidad</label>
                   <input type="text" id="fichaClub" list="listaClubesSugeridos" placeholder="Ej: Oxígeno / RunClub">
@@ -586,6 +591,10 @@
                 <div>
                   <label>Grupo de Trabajo / Subgrupo</label>
                   <input type="text" id="fichaGrupo" list="listaGruposSugeridos" placeholder="Ej: Grupo A / 21K / Base">
+                </div>
+                <div>
+                  <label>Plan de Entrenamiento</label>
+                  <input type="text" id="fichaPlan" list="listaPlanesSugeridos" placeholder="Ej: E-RUN / E-TRAIN PRO">
                 </div>
               </div>
               <div class="grid-3">
@@ -741,6 +750,14 @@
     <option value="10K"></option>
     <option value="21K"></option>
     <option value="Adaptado"></option>
+  </datalist>
+  <datalist id="listaPlanesSugeridos">
+    <option value="E-RUN GENERAL"></option>
+    <option value="E-RUN PREMIUM"></option>
+    <option value="E-FORCE"></option>
+    <option value="E-FORCE PREMIUM"></option>
+    <option value="E-TRAIN PREMIUM"></option>
+    <option value="E-TRAIN PRO"></option>
   </datalist>
   <datalist id="listaCategoriasVideo">
     <option value="Técnica de Carrera"></option>
@@ -986,10 +1003,11 @@
         const cuota = evaluarEstadoCuotaAtleta(a.email);
         const clubAtleta = String(a.club || "").trim().toLowerCase();
         const grupoAtleta = String(a.grupo || "").trim().toLowerCase();
+        const planAtleta = String(a.plan || "").trim().toLowerCase();
         
         if (fClub && clubAtleta !== fClub) return false;
         if (fGrupo && grupoAtleta !== fGrupo) return false;
-        if (q && !a.nombre.toLowerCase().includes(q) && !a.email.toLowerCase().includes(q) && !clubAtleta.includes(q) && !grupoAtleta.includes(q)) return false;
+        if (q && !a.nombre.toLowerCase().includes(q) && !a.email.toLowerCase().includes(q) && !clubAtleta.includes(q) && !grupoAtleta.includes(q) && !planAtleta.includes(q)) return false;
         if (filtroAlumnosActual === "baja") return esBaja;
         if (esBaja) return false;
         if (filtroAlumnosActual === "todos") return true;
@@ -1315,6 +1333,7 @@
             dni: a.dni || (a.ficha && a.ficha["DNI"]) || "",
             club: a.club || (a.ficha && a.ficha["Club"]) || "",
             grupo: a.grupo || (a.ficha && a.ficha["Grupo"]) || "",
+            plan: a.plan || (a.ficha && a.ficha["Plan"]) || "",
             objetivo: a.objetivo || (a.ficha && a.ficha["Objetivo"]) || "",
             tipoCiclo: a.tipoCiclo || (a.ficha && a.ficha["Tipo Ciclo"]) || "mensual",
             inicioCiclo: a.inicioCiclo || (a.ficha && a.ficha["Inicio Ciclo"]) || "",
@@ -1370,6 +1389,7 @@
     function actualizarOpcionesClubYGrupo() {
       const clubesSet = new Set(["Oxígeno", "RunClub", "Particular"]);
       const gruposSet = new Set(["Grupo A", "Grupo B", "Inicial / Base", "10K", "21K", "Adaptado"]);
+      const planesSet = new Set(["E-RUN GENERAL", "E-RUN PREMIUM", "E-FORCE", "E-FORCE PREMIUM", "E-TRAIN PREMIUM", "E-TRAIN PRO"]);
 
       const clubesActivos = new Set();
       const gruposActivos = new Set();
@@ -1377,8 +1397,10 @@
       listaAtletasGlobal.forEach(a => {
         const c = String(a.club || "").trim();
         const g = String(a.grupo || "").trim();
+        const p = String(a.plan || "").trim();
         if (c) { clubesSet.add(c); clubesActivos.add(c); }
         if (g) { gruposSet.add(g); gruposActivos.add(g); }
+        if (p) { planesSet.add(p); }
       });
 
       const dlClub = document.getElementById("listaClubesSugeridos");
@@ -1386,6 +1408,9 @@
 
       const dlGrupo = document.getElementById("listaGruposSugeridos");
       if (dlGrupo) dlGrupo.innerHTML = Array.from(gruposSet).map(g => `<option value="${g}"></option>`).join("");
+
+      const dlPlan = document.getElementById("listaPlanesSugeridos");
+      if (dlPlan) dlPlan.innerHTML = Array.from(planesSet).map(p => `<option value="${p}"></option>`).join("");
 
       const poblarSelectFiltro = (idSelect, labelDefault, itemsSet) => {
         const sel = document.getElementById(idSelect);
@@ -1615,6 +1640,7 @@
         const cuota = evaluarEstadoCuotaAtleta(a.email);
         const clubAtleta = String(a.club || "").trim().toLowerCase();
         const grupoAtleta = String(a.grupo || "").trim().toLowerCase();
+        const planAtleta = String(a.plan || "").trim().toLowerCase();
 
         if (esBaja) { cBaja++; } 
         else {
@@ -1627,7 +1653,7 @@
         if (fClub && clubAtleta !== fClub) return false;
         if (fGrupo && grupoAtleta !== fGrupo) return false;
 
-        if (q && !a.nombre.toLowerCase().includes(q) && !a.email.toLowerCase().includes(q) && !clubAtleta.includes(q) && !grupoAtleta.includes(q)) return false;
+        if (q && !a.nombre.toLowerCase().includes(q) && !a.email.toLowerCase().includes(q) && !clubAtleta.includes(q) && !grupoAtleta.includes(q) && !planAtleta.includes(q)) return false;
         if (filtroAlumnosActual === "baja") return esBaja;
         if (esBaja) return false;
         if (filtroAlumnosActual === "todos") return true;
@@ -1654,6 +1680,7 @@
         const edadBadge = edad !== null ? `<span class="badge badge-muted">${edad} años</span>` : "";
         const clubBadge = a.club ? `<span class="badge badge-club">🏢 ${a.club}</span>` : "";
         const grupoBadge = a.grupo ? `<span class="badge badge-grupo">👟 ${a.grupo}</span>` : "";
+        const planBadge = a.plan ? `<span class="badge badge-plan">⭐ ${a.plan}</span>` : "";
 
         return `
           <div class="alumno-row" style="${esBaja ? 'opacity:0.65;' : ''}">
@@ -1663,6 +1690,7 @@
                 ${edadBadge}
                 ${clubBadge}
                 ${grupoBadge}
+                ${planBadge}
                 <span class="badge ${esBaja ? 'badge-muted' : cuota.badgeClass}">${esBaja ? 'DE BAJA' : cuota.label}</span>
               </h4>
               <p>📧 ${a.email} | 📱 ${limpiarTelefonoPuntos(a.celular) || "-"} | 🔑 PIN: <strong>${a.pin || "1234"}</strong></p>
@@ -1739,6 +1767,7 @@
         document.getElementById("fichaDNI").value = limpiarTelefonoPuntos(p["DNI"] || ""); 
         document.getElementById("fichaClub").value = p["Club"] || p["Institución"] || "";
         document.getElementById("fichaGrupo").value = p["Grupo"] || p["Grupo de Trabajo"] || "";
+        document.getElementById("fichaPlan").value = p["Plan"] || "";
         document.getElementById("fichaCelular").value = limpiarTelefonoPuntos(p["Celular"] || "");
         document.getElementById("fichaVam").value = vamLimpia;
         document.getElementById("fichaFcr").value = p["FC Reposo"] || "";
@@ -2033,6 +2062,7 @@
         dni: document.getElementById("fichaDNI").value.trim(), 
         club: document.getElementById("fichaClub").value.trim(),
         grupo: document.getElementById("fichaGrupo").value.trim(),
+        plan: document.getElementById("fichaPlan").value.trim(),
         celular: celLimpio,
         vam: document.getElementById("fichaVam").value.trim(),
         fcr: document.getElementById("fichaFcr").value.trim(),
@@ -2051,7 +2081,7 @@
         const res = await fetch(getApiUrl(), { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
         const json = await res.json();
         if (json.status === "success") {
-          alert("✅ Ficha médica, Club, Grupo y Objetivo/Ciclo actualizados correctamente.");
+          alert("✅ Ficha médica, Club, Grupo, Plan y Objetivo/Ciclo actualizados correctamente.");
           cargarFichaYEspejoAtleta();
           verificarProfe();
         } else {
@@ -3285,6 +3315,7 @@
       const cel = limpiarTelefonoPuntos(document.getElementById("nuevoCelular").value);
       const club = document.getElementById("nuevoClub").value.trim();
       const grupo = document.getElementById("nuevoGrupo").value.trim();
+      const plan = document.getElementById("nuevoPlan").value.trim();
       if (!nombre || !email || !pin) return alert("Completa al menos Nombre, Email y PIN.");
 
       try {
@@ -3299,6 +3330,7 @@
           fechaNac: fechaNac,
           club: club,
           grupo: grupo,
+          plan: plan,
           vam: "",
           fcr: 52,
           fcmax: 188,
@@ -3322,6 +3354,7 @@
           document.getElementById("nuevoCelular").value = "";
           document.getElementById("nuevoClub").value = "";
           document.getElementById("nuevoGrupo").value = "";
+          document.getElementById("nuevoPlan").value = "";
           verificarProfe();
         } else { alert("Error: " + json.message); }
       } catch (e) { alert("Error de conexión al dar de alta."); }
