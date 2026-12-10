@@ -928,6 +928,51 @@
       return "";
     }
 
+    function obtenerVamAtletaSeleccionado(email) {
+      const em = String(email || "").trim().toLowerCase();
+      const atleta = listaAtletasGlobal.find(a => String(a.email || "").trim().toLowerCase() === em);
+      if (atleta && atleta.ficha) {
+        const rawVam = atleta.ficha["VAM (km/h)"] || atleta.ficha["VAM"] || "";
+        const limpia = limpiarVamVisual(rawVam);
+        const num = parseFloat(String(limpia).replace(",", "."));
+        if (!isNaN(num) && num > 0 && num < 35) return num;
+      }
+      return 15.5;
+    }
+
+    function kmhAPaceProfe(kmh) {
+      if (!kmh || kmh <= 0) return "-:--";
+      const totalMin = 60 / kmh;
+      const min = Math.floor(totalMin);
+      const sec = Math.round((totalMin - min) * 60);
+      return sec === 60 ? `${min + 1}:00 /km` : `${min}:${sec < 10 ? "0" : ""}${sec} /km`;
+    }
+
+    function enriquecerCargaProfe(cargaRaw, vamVal, incluirHtmlBold = true) {
+      if (!cargaRaw || cargaRaw === "-") return "Libre";
+      const vam = vamVal || 15.5;
+      let resultado = String(cargaRaw);
+      const wrap = (txt) => incluirHtmlBold ? `<strong>(${txt})</strong>` : `(${txt})`;
+
+      if (/(\d+(?:[.,]\d+)?)\s*%\s*vam/i.test(resultado)) {
+        resultado = resultado.replace(/(\d+(?:[.,]\d+)?)\s*%\s*vam/gi, (match, pctStr) => {
+          const pct = parseFloat(pctStr.replace(",", ".")) / 100;
+          return `${match} ${wrap(kmhAPaceProfe(vam * pct))}`;
+        });
+      }
+
+      if (/\bz[1-5]\b/i.test(resultado)) {
+        const pctZonas = { Z1: 0.65, Z2: 0.75, Z3: 0.84, Z4: 0.91, Z5: 1.00 };
+        resultado = resultado.replace(/\b(z[1-5])\b/gi, (match, zKey) => {
+          const pct = pctZonas[zKey.toUpperCase()];
+          if (!pct) return match;
+          return `${match.toUpperCase()} ${wrap(kmhAPaceProfe(vam * pct))}`;
+        });
+      }
+
+      return resultado;
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
       document.getElementById("inputFecha").valueAsDate = new Date();
       document.getElementById("pagoVenc").valueAsDate = new Date();
@@ -2915,20 +2960,26 @@
 
       if (barraMasiva) barraMasiva.classList.remove("hidden");
 
+      const emailSel = document.getElementById("gestionSelectAtleta").value;
+      const vamAtleta = obtenerVamAtletaSeleccionado(emailSel);
+
       container.innerHTML = sesionesFiltradas.map((s) => {
         const index = cacheRutinasAtletaCalendario.findIndex(x => x.fechaRaw === s.fechaRaw && x.tipo === s.tipo);
         const checkedAttr = sesionesSeleccionadasBorrar.has(s.key) ? "checked" : "";
 
-        const bloquesHtml = s.bloques.map(b => `
-          <div class="bloque-item-admin">
-            <strong>${b["Orden / Bloque"] || "-"}: ${b["Ejercicio"] || "-"}</strong><br>
-            <span style="color: var(--muted); font-size: 0.84rem;">
-              Series/Reps: <strong>${b["Series y Repeticiones"] || "-"}</strong> | 
-              Carga: <strong>${b["Carga / Intensidad"] || "-"}</strong> | 
-              Micro: ${b["Micropausa"] || "-"} | Macro: ${b["Macropausa"] || "-"}
-            </span>
-          </div>
-        `).join("");
+        const bloquesHtml = s.bloques.map(b => {
+          const cargaCalculada = enriquecerCargaProfe(b["Carga / Intensidad"] || "-", vamAtleta, true);
+          return `
+            <div class="bloque-item-admin">
+              <strong>${b["Orden / Bloque"] || "-"}: ${b["Ejercicio"] || "-"}</strong><br>
+              <span style="color: var(--muted); font-size: 0.84rem;">
+                Series/Reps: <strong>${b["Series y Repeticiones"] || "-"}</strong> | 
+                Carga: ${cargaCalculada} | 
+                Micro: ${b["Micropausa"] || "-"} | Macro: ${b["Macropausa"] || "-"}
+              </span>
+            </div>
+          `;
+        }).join("");
 
         const indicacionHtml = s.indicaciones ? `<div class="coach-notes"><strong>📢 Indicaciones:</strong> ${s.indicaciones}</div>` : "";
 
@@ -2961,7 +3012,7 @@
       }).join("");
     }
 
-    // --- EXPORTAR RUTINA A WHATSAPP (EXCLUSIVO PANEL PROFE) ---
+    // --- EXPORTAR RUTINA A WHATSAPP (EXCLUSIVO PANEL PROFE, CON RITMOS CALCULADOS) ---
     function enviarRutinaWhatsAppDesdeGestion(index) {
       const s = cacheRutinasAtletaCalendario[index];
       const email = document.getElementById("gestionSelectAtleta").value;
@@ -2969,12 +3020,13 @@
 
       const atleta = listaAtletasGlobal.find(a => String(a.email || "").trim().toLowerCase() === String(email).trim().toLowerCase());
       const nombreAtleta = atleta ? atleta.nombre : email;
+      const vamAtleta = obtenerVamAtletaSeleccionado(email);
 
       const bloquesTxt = (s.bloques || []).map(b => {
         const orden = b["Orden / Bloque"] || "-";
         const ej = b["Ejercicio"] || "-";
         const ser = b["Series y Repeticiones"] || "-";
-        const carga = b["Carga / Intensidad"] || "-";
+        const carga = enriquecerCargaProfe(b["Carga / Intensidad"] || "-", vamAtleta, false);
         const micro = b["Micropausa"] || "-";
         const macro = b["Macropausa"] || "-";
         const pausas = [];
