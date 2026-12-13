@@ -802,7 +802,7 @@
 
     const MESES_NOMBRES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 
-    const PLANTILLAS_BASE = {
+   const PLANTILLAS_BASE = {
       run_vam: {
         nombre: "🏃‍♂️ Pasadas Cortas (VAM)",
         disciplina: "Running",
@@ -860,6 +860,637 @@
         bloques: [
           { orden: "A1", ejercicio: "Sentadilla", series: "4 x 8", carga: "70% 1RM", micro: "0''", macro: "2'" },
           { orden: "A2", ejercicio: "Press de Banca", series: "4 x 8", carga: "70% 1RM", micro: "2'", macro: "-" }
+        ]
+      },
+
+      // =========================================================================
+      // RUNCLUB | MES 1 — BASE Y ADAPTACIÓN
+      // =========================================================================
+      rc_m1_s1_a: {
+        nombre: "RC M1-S1 | Est. A: Fartlek 7x(2'/2')",
+        disciplina: "Running",
+        tipo: "Fartlek Aeróbico (Estímulo A)",
+        volumenValor: "48",
+        volumenUnidad: "min",
+        indicaciones: "Objetivo: Controlar cambios de ritmo y adaptar pisada al terreno. No salgas a tope en el primer bloque (RPE 6-7 sostenible). Bloque suave para bajar pulsaciones sin frenar. En subidas/arena, acortá zancada y subí cadencia. | Ajuste nivel: Inicial -1 a 2 reps | Intermedio: plantilla | Avanzado +1 a 2 reps.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Principal", ejercicio: "Fartlek 7 x (2' Activo + 2' Suave)", series: "7 x (2' + 2')", carga: "Activo: 78% VAM - 82% VAM (RPE 6-7) / Suave: 65% VAM (RPE 4)", micro: "2' trote suave", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad Articular", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m1_s1_b: {
+        nombre: "RC M1-S1 | Est. B: Técnica + 2x4x200m",
+        disciplina: "Running",
+        tipo: "Técnica + Pasadas 200m (Estímulo B)",
+        volumenValor: "1.6",
+        volumenUnidad: "km",
+        indicaciones: "Objetivo: Calidad mecánica y constancia, no sprint al 100%. La última pasada igual de pareja que la primera. Tronco alto, vista al frente, braceo a 90° y apoyo debajo de la cadera. Respetá la pausa completa. | Ajuste nivel: Inicial -1 a 2 reps | Intermedio: plantilla | Avanzado +1 a 2 reps.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Técnica", ejercicio: "Drills de Técnica de Carrera + Rectas Progresivas", series: "5 min", carga: "Progresivo | RPE 5-6", micro: "30''", macro: "1'" },
+          { orden: "Principal", ejercicio: "Pasadas de 200m", series: "2 x 4 x 200m", carga: "95% VAM - 100% VAM | RPE 8-9", micro: "1'30''", macro: "3'" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m1_s1_c: {
+        nombre: "RC M1-S1 | Est. C: Progresivo 15'",
+        disciplina: "Running",
+        tipo: "Carrera Progresiva (Estímulo C)",
+        volumenValor: "40",
+        volumenUnidad: "min",
+        indicaciones: "Objetivo: Dosificar el esfuerzo y sostener ritmo aeróbico firme. Arrancá la EC más lento de lo que pide el cuerpo. Aumento gradual; terminá firme y en control, sin perder postura. | Ajuste nivel: Inicial -5' prog | Intermedio: plantilla | Avanzado +5' prog.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "15 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Principal", ejercicio: "Bloque Continuo Progresivo", series: "15 min", carga: "75% VAM - 82% VAM | RPE 6-7", micro: "-", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m1_s1_f: {
+        nombre: "RC M1-S1 | Fondo Autónomo 50'",
+        disciplina: "Running",
+        tipo: "Fondo Aeróbico Autónomo",
+        volumenValor: "50",
+        volumenUnidad: "min",
+        indicaciones: "Objetivo: Base aeróbica y adaptación tendinosa. Regla del habla (poder decir una frase completa). Con calor/viento guiate por RPE 4-5, no por el reloj. Llevá agua si supera 50'. Reportá minutos reales y RPE final. | Ajuste nivel: Inicial 35'-40' | Intermedio: 50' | Avanzado: 60'-65'.",
+        bloques: [
+          { orden: "Único", ejercicio: "Fondo Continuo Aeróbico", series: "50 min", carga: "65% VAM - 72% VAM | RPE 4-5", micro: "-", macro: "-" }
+        ]
+      },
+
+      rc_m1_s2_a: {
+        nombre: "RC M1-S2 | Est. A: Fartlek 8x(2'/2')",
+        disciplina: "Running",
+        tipo: "Fartlek Aeróbico (Estímulo A)",
+        volumenValor: "52",
+        volumenUnidad: "min",
+        indicaciones: "Objetivo: Controlar cambios de ritmo y adaptar pisada al terreno. No salgas a tope en el primer bloque (RPE 6-7 sostenible). Bloque suave para bajar pulsaciones sin frenar. En subidas/arena, acortá zancada y subí cadencia. | Ajuste nivel: Inicial -1 a 2 reps | Intermedio: plantilla | Avanzado +1 a 2 reps.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Principal", ejercicio: "Fartlek 8 x (2' Activo + 2' Suave)", series: "8 x (2' + 2')", carga: "Activo: 78% VAM - 82% VAM (RPE 6-7) / Suave: 65% VAM (RPE 4)", micro: "2' trote suave", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad Articular", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m1_s2_b: {
+        nombre: "RC M1-S2 | Est. B: Técnica + 2x5x200m",
+        disciplina: "Running",
+        tipo: "Técnica + Pasadas 200m (Estímulo B)",
+        volumenValor: "2.0",
+        volumenUnidad: "km",
+        indicaciones: "Objetivo: Calidad mecánica y constancia, no sprint al 100%. La última pasada igual de pareja que la primera. Tronco alto, vista al frente, braceo a 90° y apoyo debajo de la cadera. Respetá la pausa completa. | Ajuste nivel: Inicial -1 a 2 reps | Intermedio: plantilla | Avanzado +1 a 2 reps.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Técnica", ejercicio: "Drills de Técnica de Carrera + Rectas Progresivas", series: "5 min", carga: "Progresivo | RPE 5-6", micro: "30''", macro: "1'" },
+          { orden: "Principal", ejercicio: "Pasadas de 200m", series: "2 x 5 x 200m", carga: "95% VAM - 100% VAM | RPE 8-9", micro: "1'30''", macro: "3'" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m1_s2_c: {
+        nombre: "RC M1-S2 | Est. C: Progresivo 18'",
+        disciplina: "Running",
+        tipo: "Carrera Progresiva (Estímulo C)",
+        volumenValor: "43",
+        volumenUnidad: "min",
+        indicaciones: "Objetivo: Dosificar el esfuerzo y sostener ritmo aeróbico firme. Arrancá la EC más lento de lo que pide el cuerpo. Aumento gradual; terminá firme y en control, sin perder postura. | Ajuste nivel: Inicial -5' prog | Intermedio: plantilla | Avanzado +5' prog.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "15 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Principal", ejercicio: "Bloque Continuo Progresivo", series: "18 min", carga: "75% VAM - 82% VAM | RPE 6-7", micro: "-", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m1_s2_f: {
+        nombre: "RC M1-S2 | Fondo Autónomo 55'",
+        disciplina: "Running",
+        tipo: "Fondo Aeróbico Autónomo",
+        volumenValor: "55",
+        volumenUnidad: "min",
+        indicaciones: "Objetivo: Base aeróbica y adaptación tendinosa. Regla del habla (poder decir una frase completa). Con calor/viento guiate por RPE 4-5, no por el reloj. Llevá agua si supera 50'. Reportá minutos reales y RPE final. | Ajuste nivel: Inicial 40'-45' | Intermedio: 55' | Avanzado: 65'-70'.",
+        bloques: [
+          { orden: "Único", ejercicio: "Fondo Continuo Aeróbico", series: "55 min", carga: "65% VAM - 72% VAM | RPE 4-5", micro: "-", macro: "-" }
+        ]
+      },
+
+      rc_m1_s3_a: {
+        nombre: "RC M1-S3 (Pico) | Est. A: Fartlek 9x(2'/2')",
+        disciplina: "Running",
+        tipo: "Fartlek Aeróbico (Estímulo A - Pico)",
+        volumenValor: "56",
+        volumenUnidad: "min",
+        indicaciones: "Semana Pico M1. Objetivo: Controlar cambios de ritmo y adaptar pisada al terreno. No salgas a tope en el primer bloque (RPE 6-7 sostenible). Bloque suave para bajar pulsaciones sin frenar. En subidas/arena, acortá zancada y subí cadencia. | Ajuste nivel: Inicial -1 a 2 reps | Intermedio: plantilla | Avanzado +1 a 2 reps.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Principal", ejercicio: "Fartlek 9 x (2' Activo + 2' Suave)", series: "9 x (2' + 2')", carga: "Activo: 78% VAM - 82% VAM (RPE 6-7) / Suave: 65% VAM (RPE 4)", micro: "2' trote suave", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad Articular", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m1_s3_b: {
+        nombre: "RC M1-S3 (Pico) | Est. B: Técnica + 2x6x200m",
+        disciplina: "Running",
+        tipo: "Técnica + Pasadas 200m (Estímulo B - Pico)",
+        volumenValor: "2.4",
+        volumenUnidad: "km",
+        indicaciones: "Semana Pico M1. Objetivo: Calidad mecánica y constancia, no sprint al 100%. La última pasada igual de pareja que la primera. Tronco alto, vista al frente, braceo a 90° y apoyo debajo de la cadera. Respetá la pausa completa. | Ajuste nivel: Inicial -1 a 2 reps | Intermedio: plantilla | Avanzado +1 a 2 reps.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Técnica", ejercicio: "Drills de Técnica de Carrera + Rectas Progresivas", series: "5 min", carga: "Progresivo | RPE 5-6", micro: "30''", macro: "1'" },
+          { orden: "Principal", ejercicio: "Pasadas de 200m", series: "2 x 6 x 200m", carga: "95% VAM - 100% VAM | RPE 8-9", micro: "1'30''", macro: "3'" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m1_s3_c: {
+        nombre: "RC M1-S3 (Pico) | Est. C: Progresivo 20'",
+        disciplina: "Running",
+        tipo: "Carrera Progresiva (Estímulo C - Pico)",
+        volumenValor: "45",
+        volumenUnidad: "min",
+        indicaciones: "Semana Pico M1. Objetivo: Dosificar el esfuerzo y sostener ritmo aeróbico firme. Arrancá la EC más lento de lo que pide el cuerpo. Aumento gradual; terminá firme y en control, sin perder postura. | Ajuste nivel: Inicial -5' prog | Intermedio: plantilla | Avanzado +5' prog.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "15 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Principal", ejercicio: "Bloque Continuo Progresivo", series: "20 min", carga: "75% VAM - 82% VAM | RPE 6-7", micro: "-", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m1_s3_f: {
+        nombre: "RC M1-S3 (Pico) | Fondo Autónomo 65'",
+        disciplina: "Running",
+        tipo: "Fondo Aeróbico Autónomo (Pico)",
+        volumenValor: "65",
+        volumenUnidad: "min",
+        indicaciones: "Semana Pico M1. Objetivo: Base aeróbica y adaptación tendinosa. Regla del habla (poder decir una frase completa). Con calor/viento guiate por RPE 4-5, no por el reloj. Llevá agua (supera 50'). Reportá minutos reales y RPE final. | Ajuste nivel: Inicial 50'-55' | Intermedio: 65' | Avanzado: 75'-80'.",
+        bloques: [
+          { orden: "Único", ejercicio: "Fondo Continuo Aeróbico", series: "65 min", carga: "65% VAM - 72% VAM | RPE 4-5", micro: "-", macro: "-" }
+        ]
+      },
+
+      rc_m1_s4_a: {
+        nombre: "RC M1-S4 (Descarga) | Est. A: Fartlek 6x(2'/2')",
+        disciplina: "Running",
+        tipo: "Fartlek Descarga (Estímulo A)",
+        volumenValor: "44",
+        volumenUnidad: "min",
+        indicaciones: "Semana de Descarga y Supercompensación. Objetivo: Controlar cambios de ritmo sin acumular fatiga. Bloque suave para bajar pulsaciones sin frenar. | Ajuste nivel: Inicial 4-5 reps | Intermedio: 6 reps | Avanzado: 7 reps.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Principal", ejercicio: "Fartlek 6 x (2' Activo + 2' Suave)", series: "6 x (2' + 2')", carga: "Activo: 78% VAM - 82% VAM (RPE 6-7) / Suave: 65% VAM (RPE 4)", micro: "2' trote suave", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad Articular", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m1_s4_b: {
+        nombre: "RC M1-S4 (Descarga) | Est. B: Técnica + 1x6x200m",
+        disciplina: "Running",
+        tipo: "Técnica + Pasadas 200m Descarga (Estímulo B)",
+        volumenValor: "1.2",
+        volumenUnidad: "km",
+        indicaciones: "Semana de Descarga. Objetivo: Calidad mecánica y frescura neuromuscular (RPE 8 controlado, sin llegar al fallo). Tronco alto, vista al frente, braceo a 90° y apoyo debajo de la cadera. Respetá la pausa completa.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Técnica", ejercicio: "Drills de Técnica de Carrera + Rectas Progresivas", series: "5 min", carga: "Progresivo | RPE 5", micro: "30''", macro: "1'" },
+          { orden: "Principal", ejercicio: "Pasadas de 200m (Descarga)", series: "6 x 200m", carga: "95% VAM - 100% VAM | RPE 8", micro: "1'30''", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m1_s4_c: {
+        nombre: "RC M1-S4 (Descarga) | Est. C: Progresivo 10'",
+        disciplina: "Running",
+        tipo: "Progresivo Suave Descarga (Estímulo C)",
+        volumenValor: "35",
+        volumenUnidad: "min",
+        indicaciones: "Semana de Descarga. Objetivo: Dosificar el esfuerzo y asimilar la carga del mes. Arrancá la EC más lento de lo que pide el cuerpo; bloque progresivo controlado al 75-80% VAM (RPE 6).",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "15 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Principal", ejercicio: "Bloque Progresivo Controlado", series: "10 min", carga: "75% VAM - 80% VAM | RPE 6", micro: "-", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m1_s4_f: {
+        nombre: "RC M1-S4 (Descarga) | Fondo Suave 45'",
+        disciplina: "Running",
+        tipo: "Fondo Regenerativo Descarga",
+        volumenValor: "45",
+        volumenUnidad: "min",
+        indicaciones: "Semana de Descarga. Objetivo: Recuperación activa y asimilación. Regla del habla absoluta, ritmo muy cómodo (60-68% VAM | RPE 3-4). Reportá minutos reales y RPE final. | Ajuste nivel: Inicial 35' | Intermedio: 45' | Avanzado: 50'-55'.",
+        bloques: [
+          { orden: "Único", ejercicio: "Fondo Continuo Regenerativo", series: "45 min", carga: "60% VAM - 68% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+
+      // =========================================================================
+      // RUNCLUB | MES 2 — DENSIDAD Y EXTENSIÓN
+      // =========================================================================
+      rc_m2_s1_a: {
+        nombre: "RC M2-S1 | Est. A: Fartlek 6x(3'/1'30'')",
+        disciplina: "Running",
+        tipo: "Fartlek Extendido (Estímulo A)",
+        volumenValor: "47",
+        volumenUnidad: "min",
+        indicaciones: "Objetivo: Controlar cambios de ritmo más largos con pausa más corta (1'30''). No salgas a tope en el primer bloque (RPE 6-7 sostenible). Bloque suave para bajar pulsaciones sin frenar. En subidas/arena, acortá zancada y subí cadencia. | Ajuste nivel: Inicial -1 rep | Intermedio: 6 reps | Avanzado +1 a 2 reps.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Principal", ejercicio: "Fartlek 6 x (3' Activo + 1'30'' Suave)", series: "6 x (3' + 1.5')", carga: "Activo: 78% VAM - 82% VAM (RPE 6-7) / Suave: 65% VAM (RPE 4)", micro: "1'30'' trote suave", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad Articular", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m2_s1_b: {
+        nombre: "RC M2-S1 | Est. B: Técnica + 6x300m",
+        disciplina: "Running",
+        tipo: "Técnica + Pasadas 300m (Estímulo B)",
+        volumenValor: "1.8",
+        volumenUnidad: "km",
+        indicaciones: "Objetivo: Calidad mecánica y constancia en 300m, no sprint al 100%. La última pasada igual de pareja que la primera. Tronco alto, vista al frente, braceo a 90° y apoyo debajo de la cadera. Respetá la pausa completa. | Ajuste nivel: Inicial -1 a 2 reps | Intermedio: 6 reps | Avanzado +1 a 2 reps.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Técnica", ejercicio: "Drills de Técnica de Carrera + Rectas Progresivas", series: "5 min", carga: "Progresivo | RPE 5-6", micro: "30''", macro: "1'" },
+          { orden: "Principal", ejercicio: "Pasadas de 300m", series: "6 x 300m", carga: "95% VAM - 100% VAM | RPE 8-9", micro: "1'30''", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m2_s1_c: {
+        nombre: "RC M2-S1 | Est. C: Ritmo Sostenido 20'",
+        disciplina: "Running",
+        tipo: "Ritmo Sostenido (Estímulo C)",
+        volumenValor: "45",
+        volumenUnidad: "min",
+        indicaciones: "Objetivo: Dosificar el esfuerzo y sostener ritmo aeróbico firme de forma constante. Arrancá la EC más lento de lo que pide el cuerpo; terminá firme y en control, sin perder postura. | Ajuste nivel: Inicial 15' constantes | Intermedio: 20' | Avanzado: 25'.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "15 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Principal", ejercicio: "Bloque Continuo a Ritmo Sostenido", series: "20 min", carga: "75% VAM - 82% VAM | RPE 6-7", micro: "-", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m2_s1_f: {
+        nombre: "RC M2-S1 | Fondo Autónomo 55'",
+        disciplina: "Running",
+        tipo: "Fondo Aeróbico Autónomo",
+        volumenValor: "55",
+        volumenUnidad: "min",
+        indicaciones: "Objetivo: Base aeróbica y adaptación tendinosa. Regla del habla (poder decir una frase completa). Con calor/viento guiate por RPE 4-5, no por el reloj. Llevá agua (supera 50'). Reportá minutos reales y RPE final. | Ajuste nivel: Inicial 40'-45' | Intermedio: 55' | Avanzado: 65'-70'.",
+        bloques: [
+          { orden: "Único", ejercicio: "Fondo Continuo Aeróbico", series: "55 min", carga: "65% VAM - 72% VAM | RPE 4-5", micro: "-", macro: "-" }
+        ]
+      },
+
+      rc_m2_s2_a: {
+        nombre: "RC M2-S2 | Est. A: Fartlek 7x(3'/1'30'')",
+        disciplina: "Running",
+        tipo: "Fartlek Extendido (Estímulo A)",
+        volumenValor: "51.5",
+        volumenUnidad: "min",
+        indicaciones: "Objetivo: Controlar cambios de ritmo y adaptar pisada al terreno. No salgas a tope en el primer bloque (RPE 6-7 sostenible). Bloque suave para bajar pulsaciones sin frenar. En subidas/arena, acortá zancada y subí cadencia. | Ajuste nivel: Inicial -1 a 2 reps | Intermedio: 7 reps | Avanzado +1 a 2 reps.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Principal", ejercicio: "Fartlek 7 x (3' Activo + 1'30'' Suave)", series: "7 x (3' + 1.5')", carga: "Activo: 78% VAM - 82% VAM (RPE 6-7) / Suave: 65% VAM (RPE 4)", micro: "1'30'' trote suave", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad Articular", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m2_s2_b: {
+        nombre: "RC M2-S2 | Est. B: Técnica + 8x300m",
+        disciplina: "Running",
+        tipo: "Técnica + Pasadas 300m (Estímulo B)",
+        volumenValor: "2.4",
+        volumenUnidad: "km",
+        indicaciones: "Objetivo: Calidad mecánica y constancia, no sprint al 100%. La última pasada igual de pareja que la primera. Tronco alto, vista al frente, braceo a 90° y apoyo debajo de la cadera. Respetá la pausa completa. | Ajuste nivel: Inicial -1 a 2 reps | Intermedio: 8 reps | Avanzado +1 a 2 reps.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Técnica", ejercicio: "Drills de Técnica de Carrera + Rectas Progresivas", series: "5 min", carga: "Progresivo | RPE 5-6", micro: "30''", macro: "1'" },
+          { orden: "Principal", ejercicio: "Pasadas de 300m", series: "8 x 300m", carga: "95% VAM - 100% VAM | RPE 8-9", micro: "1'30''", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m2_s2_c: {
+        nombre: "RC M2-S2 | Est. C: Ritmo Sostenido 22'",
+        disciplina: "Running",
+        tipo: "Ritmo Sostenido (Estímulo C)",
+        volumenValor: "47",
+        volumenUnidad: "min",
+        indicaciones: "Objetivo: Dosificar el esfuerzo y sostener ritmo aeróbico firme. Arrancá la EC más lento de lo que pide el cuerpo; terminá firme y en control, sin perder postura. | Ajuste nivel: Inicial 16'-18' | Intermedio: 22' | Avanzado: 26'-28'.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "15 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Principal", ejercicio: "Bloque Continuo a Ritmo Sostenido", series: "22 min", carga: "75% VAM - 82% VAM | RPE 6-7", micro: "-", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m2_s2_f: {
+        nombre: "RC M2-S2 | Fondo Autónomo 65'",
+        disciplina: "Running",
+        tipo: "Fondo Aeróbico Autónomo",
+        volumenValor: "65",
+        volumenUnidad: "min",
+        indicaciones: "Objetivo: Base aeróbica y adaptación tendinosa. Regla del habla (poder decir una frase completa). Con calor/viento guiate por RPE 4-5, no por el reloj. Llevá agua (supera 50'). Reportá minutos reales y RPE final. | Ajuste nivel: Inicial 50'-55' | Intermedio: 65' | Avanzado: 75'-80'.",
+        bloques: [
+          { orden: "Único", ejercicio: "Fondo Continuo Aeróbico", series: "65 min", carga: "65% VAM - 72% VAM | RPE 4-5", micro: "-", macro: "-" }
+        ]
+      },
+
+      rc_m2_s3_a: {
+        nombre: "RC M2-S3 (Pico) | Est. A: Fartlek 8x(3'/1'30'')",
+        disciplina: "Running",
+        tipo: "Fartlek Extendido (Estímulo A - Pico)",
+        volumenValor: "56",
+        volumenUnidad: "min",
+        indicaciones: "Semana Pico M2. Objetivo: Controlar cambios de ritmo y adaptar pisada al terreno. No salgas a tope en el primer bloque (RPE 6-7 sostenible). Bloque suave para bajar pulsaciones sin frenar. En subidas/arena, acortá zancada y subí cadencia. | Ajuste nivel: Inicial -1 a 2 reps | Intermedio: 8 reps | Avanzado +1 a 2 reps.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Principal", ejercicio: "Fartlek 8 x (3' Activo + 1'30'' Suave)", series: "8 x (3' + 1.5')", carga: "Activo: 78% VAM - 82% VAM (RPE 6-7) / Suave: 65% VAM (RPE 4)", micro: "1'30'' trote suave", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad Articular", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m2_s3_b: {
+        nombre: "RC M2-S3 (Pico) | Est. B: Técnica + 10x300m",
+        disciplina: "Running",
+        tipo: "Técnica + Pasadas 300m (Estímulo B - Pico)",
+        volumenValor: "3.0",
+        volumenUnidad: "km",
+        indicaciones: "Semana Pico M2. Objetivo: Calidad mecánica y constancia, no sprint al 100%. La última pasada igual de pareja que la primera. Tronco alto, vista al frente, braceo a 90° y apoyo debajo de la cadera. Respetá la pausa completa. | Ajuste nivel: Inicial 7-8 reps | Intermedio: 10 reps | Avanzado: 11-12 reps.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Técnica", ejercicio: "Drills de Técnica de Carrera + Rectas Progresivas", series: "5 min", carga: "Progresivo | RPE 5-6", micro: "30''", macro: "1'" },
+          { orden: "Principal", ejercicio: "Pasadas de 300m", series: "10 x 300m", carga: "95% VAM - 100% VAM | RPE 8-9", micro: "1'30''", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m2_s3_c: {
+        nombre: "RC M2-S3 (Pico) | Est. C: Ritmo Sostenido 25'",
+        disciplina: "Running",
+        tipo: "Ritmo Sostenido (Estímulo C - Pico)",
+        volumenValor: "50",
+        volumenUnidad: "min",
+        indicaciones: "Semana Pico M2. Objetivo: Dosificar el esfuerzo y sostener ritmo aeróbico firme. Arrancá la EC más lento de lo que pide el cuerpo; terminá firme y en control, sin perder postura. | Ajuste nivel: Inicial 18'-20' | Intermedio: 25' | Avanzado: 30'.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "15 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Principal", ejercicio: "Bloque Continuo a Ritmo Sostenido", series: "25 min", carga: "75% VAM - 82% VAM | RPE 6-7", micro: "-", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m2_s3_f: {
+        nombre: "RC M2-S3 (Pico) | Fondo Autónomo 75'",
+        disciplina: "Running",
+        tipo: "Fondo Aeróbico Autónomo (Pico)",
+        volumenValor: "75",
+        volumenUnidad: "min",
+        indicaciones: "Semana Pico M2. Objetivo: Base aeróbica y adaptación tendinosa. Regla del habla (poder decir una frase completa). Con calor/viento guiate por RPE 4-5, no por el reloj. Llevá hidratación obligatoria. Reportá minutos reales y RPE final. | Ajuste nivel: Inicial 60' | Intermedio: 75' | Avanzado: 85'-90'.",
+        bloques: [
+          { orden: "Único", ejercicio: "Fondo Continuo Aeróbico", series: "75 min", carga: "65% VAM - 72% VAM | RPE 4-5", micro: "-", macro: "-" }
+        ]
+      },
+
+      rc_m2_s4_a: {
+        nombre: "RC M2-S4 (Descarga) | Est. A: Fartlek 5x(3'/1'30'')",
+        disciplina: "Running",
+        tipo: "Fartlek Descarga (Estímulo A)",
+        volumenValor: "42.5",
+        volumenUnidad: "min",
+        indicaciones: "Semana de Descarga M2. Objetivo: Controlar cambios de ritmo sin fatiga residual. Bloque suave para bajar pulsaciones sin frenar. | Ajuste nivel: Inicial 4 reps | Intermedio: 5 reps | Avanzado: 6 reps.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Principal", ejercicio: "Fartlek 5 x (3' Activo + 1'30'' Suave)", series: "5 x (3' + 1.5')", carga: "Activo: 78% VAM - 82% VAM (RPE 6-7) / Suave: 65% VAM (RPE 4)", micro: "1'30'' trote suave", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad Articular", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m2_s4_b: {
+        nombre: "RC M2-S4 (Descarga) | Est. B: Técnica + 5x300m",
+        disciplina: "Running",
+        tipo: "Técnica + Pasadas 300m Descarga (Estímulo B)",
+        volumenValor: "1.5",
+        volumenUnidad: "km",
+        indicaciones: "Semana de Descarga M2. Objetivo: Calidad mecánica y constancia, no sprint al 100%. La última pasada igual de pareja que la primera. Tronco alto, vista al frente, braceo a 90° y apoyo debajo de la cadera. Respetá la pausa completa.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Técnica", ejercicio: "Drills de Técnica de Carrera + Rectas Progresivas", series: "5 min", carga: "Progresivo | RPE 5", micro: "30''", macro: "1'" },
+          { orden: "Principal", ejercicio: "Pasadas de 300m (Descarga)", series: "5 x 300m", carga: "95% VAM - 100% VAM | RPE 8-9", micro: "1'30''", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m2_s4_c: {
+        nombre: "RC M2-S4 (Descarga) | Est. C: Ritmo Sostenido 12'",
+        disciplina: "Running",
+        tipo: "Ritmo Sostenido Descarga (Estímulo C)",
+        volumenValor: "37",
+        volumenUnidad: "min",
+        indicaciones: "Semana de Descarga M2. Objetivo: Dosificar el esfuerzo y sostener ritmo aeróbico firme en bloque breve. Arrancá la EC más lento de lo que pide el cuerpo; terminá firme y en control.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "15 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Principal", ejercicio: "Bloque Continuo a Ritmo Sostenido", series: "12 min", carga: "75% VAM - 82% VAM | RPE 6-7", micro: "-", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m2_s4_f: {
+        nombre: "RC M2-S4 (Descarga) | Fondo Autónomo 50'",
+        disciplina: "Running",
+        tipo: "Fondo Aeróbico Descarga",
+        volumenValor: "50",
+        volumenUnidad: "min",
+        indicaciones: "Semana de Descarga M2. Objetivo: Base aeróbica y asimilación. Regla del habla (poder decir una frase completa). Con calor/viento guiate por RPE 4-5, no por el reloj. Reportá minutos reales y RPE final. | Ajuste nivel: Inicial 40' | Intermedio: 50' | Avanzado: 60'.",
+        bloques: [
+          { orden: "Único", ejercicio: "Fondo Continuo Aeróbico", series: "50 min", carga: "65% VAM - 72% VAM | RPE 4-5", micro: "-", macro: "-" }
+        ]
+      },
+
+      // =========================================================================
+      // RUNCLUB | MES 3 — CONSOLIDACIÓN Y CIERRE
+      // =========================================================================
+      rc_m3_s1_a: {
+        nombre: "RC M3-S1 | Est. A: Fartlek 5x(4'/1'30'')",
+        disciplina: "Running",
+        tipo: "Fartlek Largo (Estímulo A)",
+        volumenValor: "47.5",
+        volumenUnidad: "min",
+        indicaciones: "Objetivo: Controlar cambios de ritmo de 4' y adaptar pisada al terreno. No salgas a tope en el primer bloque (RPE 6-7 sostenible). Bloque suave para bajar pulsaciones sin frenar. En subidas/arena, acortá zancada y subí cadencia. | Ajuste nivel: Inicial 4 reps | Intermedio: 5 reps | Avanzado: 6 reps.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Principal", ejercicio: "Fartlek 5 x (4' Activo + 1'30'' Suave)", series: "5 x (4' + 1.5')", carga: "Activo: 78% VAM - 82% VAM (RPE 6-7) / Suave: 65% VAM (RPE 4)", micro: "1'30'' trote suave", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad Articular", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m3_s1_b: {
+        nombre: "RC M3-S1 | Est. B: Técnica + 6x400m",
+        disciplina: "Running",
+        tipo: "Técnica + Pasadas 400m (Estímulo B)",
+        volumenValor: "2.4",
+        volumenUnidad: "km",
+        indicaciones: "Objetivo: Calidad mecánica y constancia en 400m, no sprint al 100%. La última pasada igual de pareja que la primera. Tronco alto, vista al frente, braceo a 90° y apoyo debajo de la cadera. Respetá la pausa completa (1'45''). | Ajuste nivel: Inicial 4-5 reps | Intermedio: 6 reps | Avanzado: 7-8 reps.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Técnica", ejercicio: "Drills de Técnica de Carrera + Rectas Progresivas", series: "5 min", carga: "Progresivo | RPE 5-6", micro: "30''", macro: "1'" },
+          { orden: "Principal", ejercicio: "Pasadas de 400m", series: "6 x 400m", carga: "95% VAM - 100% VAM | RPE 8-9", micro: "1'45''", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m3_s1_c: {
+        nombre: "RC M3-S1 | Est. C: Bloques 2x12'",
+        disciplina: "Running",
+        tipo: "Bloques de Ritmo (Estímulo C)",
+        volumenValor: "47",
+        volumenUnidad: "min",
+        indicaciones: "Objetivo: Dosificar el esfuerzo y sostener ritmo aeróbico firme en dos bloques de 12'. Arrancá la EC más lento de lo que pide el cuerpo; terminá firme y en control, sin perder postura. | Ajuste nivel: Inicial 2x10' | Intermedio: 2x12' | Avanzado: 2x14'.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Principal", ejercicio: "Bloques de Ritmo Sostenido", series: "2 x 12 min", carga: "75% VAM - 82% VAM | RPE 6-7", micro: "3' trote suave", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m3_s1_f: {
+        nombre: "RC M3-S1 | Fondo Autónomo 65'",
+        disciplina: "Running",
+        tipo: "Fondo Aeróbico Autónomo",
+        volumenValor: "65",
+        volumenUnidad: "min",
+        indicaciones: "Objetivo: Base aeróbica y adaptación tendinosa. Regla del habla (poder decir una frase completa). Con calor/viento guiate por RPE 4-5, no por el reloj. Llevá hidratación. Reportá minutos reales y RPE final. | Ajuste nivel: Inicial 50'-55' | Intermedio: 65' | Avanzado: 75'-80'.",
+        bloques: [
+          { orden: "Único", ejercicio: "Fondo Continuo Aeróbico", series: "65 min", carga: "65% VAM - 72% VAM | RPE 4-5", micro: "-", macro: "-" }
+        ]
+      },
+
+      rc_m3_s2_a: {
+        nombre: "RC M3-S2 | Est. A: Fartlek 6x(4'/1'30'')",
+        disciplina: "Running",
+        tipo: "Fartlek Largo (Estímulo A)",
+        volumenValor: "53",
+        volumenUnidad: "min",
+        indicaciones: "Objetivo: Controlar cambios de ritmo y adaptar pisada al terreno. No salgas a tope en el primer bloque (RPE 6-7 sostenible). Bloque suave para bajar pulsaciones sin frenar. En subidas/arena, acortá zancada y subí cadencia. | Ajuste nivel: Inicial 4-5 reps | Intermedio: 6 reps | Avanzado: 7 reps.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Principal", ejercicio: "Fartlek 6 x (4' Activo + 1'30'' Suave)", series: "6 x (4' + 1.5')", carga: "Activo: 78% VAM - 82% VAM (RPE 6-7) / Suave: 65% VAM (RPE 4)", micro: "1'30'' trote suave", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad Articular", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m3_s2_b: {
+        nombre: "RC M3-S2 | Est. B: Técnica + 8x400m (1'45'')",
+        disciplina: "Running",
+        tipo: "Técnica + Pasadas 400m (Estímulo B)",
+        volumenValor: "3.2",
+        volumenUnidad: "km",
+        indicaciones: "Objetivo: Calidad mecánica y constancia, no sprint al 100%. La última pasada igual de pareja que la primera. Tronco alto, vista al frente, braceo a 90° y apoyo debajo de la cadera. Respetá la pausa completa (1'45''). | Ajuste nivel: Inicial 6 reps | Intermedio: 8 reps | Avanzado: 9-10 reps.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Técnica", ejercicio: "Drills de Técnica de Carrera + Rectas Progresivas", series: "5 min", carga: "Progresivo | RPE 5-6", micro: "30''", macro: "1'" },
+          { orden: "Principal", ejercicio: "Pasadas de 400m", series: "8 x 400m", carga: "95% VAM - 100% VAM | RPE 8-9", micro: "1'45''", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m3_s2_c: {
+        nombre: "RC M3-S2 | Est. C: Bloques 2x14'",
+        disciplina: "Running",
+        tipo: "Bloques de Ritmo (Estímulo C)",
+        volumenValor: "51",
+        volumenUnidad: "min",
+        indicaciones: "Objetivo: Dosificar el esfuerzo y sostener ritmo aeróbico firme. Arrancá la EC más lento de lo que pide el cuerpo; terminá firme y en control, sin perder postura. | Ajuste nivel: Inicial 2x11' | Intermedio: 2x14' | Avanzado: 2x16'.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Principal", ejercicio: "Bloques de Ritmo Sostenido", series: "2 x 14 min", carga: "75% VAM - 82% VAM | RPE 6-7", micro: "3' trote suave", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m3_s2_f: {
+        nombre: "RC M3-S2 | Fondo Autónomo 75'",
+        disciplina: "Running",
+        tipo: "Fondo Aeróbico Autónomo",
+        volumenValor: "75",
+        volumenUnidad: "min",
+        indicaciones: "Objetivo: Base aeróbica y adaptación tendinosa. Regla del habla (poder decir una frase completa). Con calor/viento guiate por RPE 4-5, no por el reloj. Llevá hidratación. Reportá minutos reales y RPE final. | Ajuste nivel: Inicial 60' | Intermedio: 75' | Avanzado: 85'-90'.",
+        bloques: [
+          { orden: "Único", ejercicio: "Fondo Continuo Aeróbico", series: "75 min", carga: "65% VAM - 72% VAM | RPE 4-5", micro: "-", macro: "-" }
+        ]
+      },
+
+      rc_m3_s3_a: {
+        nombre: "RC M3-S3 (Pico) | Est. A: Fartlek 7x(4'/1'30'')",
+        disciplina: "Running",
+        tipo: "Fartlek Largo (Estímulo A - Pico)",
+        volumenValor: "58.5",
+        volumenUnidad: "min",
+        indicaciones: "Semana Pico Final M3. Objetivo: Controlar cambios de ritmo y adaptar pisada al terreno. No salgas a tope en el primer bloque (RPE 6-7 sostenible). Bloque suave para bajar pulsaciones sin frenar. En subidas/arena, acortá zancada y subí cadencia. | Ajuste nivel: Inicial 5-6 reps | Intermedio: 7 reps | Avanzado: 8 reps.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Principal", ejercicio: "Fartlek 7 x (4' Activo + 1'30'' Suave)", series: "7 x (4' + 1.5')", carga: "Activo: 78% VAM - 82% VAM (RPE 6-7) / Suave: 65% VAM (RPE 4)", micro: "1'30'' trote suave", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad Articular", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m3_s3_b: {
+        nombre: "RC M3-S3 (Pico) | Est. B: Técnica + 8x400m (1'30'')",
+        disciplina: "Running",
+        tipo: "Técnica + Pasadas 400m Densidad (Estímulo B - Pico)",
+        volumenValor: "3.2",
+        volumenUnidad: "km",
+        indicaciones: "Semana Pico Final M3 (pausa reducida a 1'30''). Objetivo: Calidad mecánica y constancia, no sprint al 100%. La última pasada igual de pareja que la primera. Tronco alto, vista al frente, braceo a 90° y apoyo debajo de la cadera. | Ajuste nivel: Inicial 6 reps | Intermedio: 8 reps | Avanzado: 9-10 reps.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Técnica", ejercicio: "Drills de Técnica de Carrera + Rectas Progresivas", series: "5 min", carga: "Progresivo | RPE 5-6", micro: "30''", macro: "1'" },
+          { orden: "Principal", ejercicio: "Pasadas de 400m (Mayor Densidad)", series: "8 x 400m", carga: "95% VAM - 100% VAM | RPE 8-9", micro: "1'30''", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m3_s3_c: {
+        nombre: "RC M3-S3 (Pico) | Est. C: Bloques 2x15' (2'30'')",
+        disciplina: "Running",
+        tipo: "Bloques de Ritmo (Estímulo C - Pico)",
+        volumenValor: "52.5",
+        volumenUnidad: "min",
+        indicaciones: "Semana Pico Final M3. Objetivo: Dosificar el esfuerzo y sostener ritmo aeróbico firme. Arrancá la EC más lento de lo que pide el cuerpo; terminá firme y en control, sin perder postura. | Ajuste nivel: Inicial 2x12' | Intermedio: 2x15' | Avanzado: 2x17'.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Principal", ejercicio: "Bloques de Ritmo Sostenido", series: "2 x 15 min", carga: "75% VAM - 82% VAM | RPE 6-7", micro: "2'30'' trote suave", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m3_s3_f: {
+        nombre: "RC M3-S3 (Pico) | Fondo Autónomo 85'",
+        disciplina: "Running",
+        tipo: "Fondo Aeróbico Autónomo (Pico)",
+        volumenValor: "85",
+        volumenUnidad: "min",
+        indicaciones: "Semana Pico Final M3. Objetivo: Base aeróbica y adaptación tendinosa. Regla del habla (poder decir una frase completa). Con calor/viento guiate por RPE 4-5, no por el reloj. Llevá hidratación obligatoria. Reportá minutos reales y RPE final. | Ajuste nivel: Inicial 70' | Intermedio: 85' | Avanzado: 95'-100'.",
+        bloques: [
+          { orden: "Único", ejercicio: "Fondo Continuo Aeróbico", series: "85 min", carga: "65% VAM - 72% VAM | RPE 4-5", micro: "-", macro: "-" }
+        ]
+      },
+
+      rc_m3_s4_a: {
+        nombre: "RC M3-S4 (Cierre) | Est. A: Fartlek 4x(3'/2')",
+        disciplina: "Running",
+        tipo: "Fartlek Activación Pre-Test (Estímulo A)",
+        volumenValor: "40",
+        volumenUnidad: "min",
+        indicaciones: "Semana de Descarga y Cierre de Trimestre. Objetivo: Activación neuromuscular ligera sin fatiga antes del Test de VAM grupal. No salgas a tope (RPE 6-7 cómodo). Bloque suave amplio (2') para bajar pulsaciones sin frenar.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor (Trote Suave)", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Principal", ejercicio: "Fartlek Suave 4 x (3' Activo + 2' Suave)", series: "4 x (3' + 2')", carga: "Activo: 78% VAM - 82% VAM (RPE 6-7) / Suave: 65% VAM (RPE 4)", micro: "2' trote suave", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Movilidad Articular", series: "10 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m3_s4_b: {
+        nombre: "RC M3-S4 (Cierre) | Est. B: Test de VAM Grupal (5 min)",
+        disciplina: "Running",
+        tipo: "Evaluación Grupal: Test de 5 Min (VAM)",
+        volumenValor: "30",
+        volumenUnidad: "min",
+        indicaciones: "Cierre de Trimestre — Evaluación Oficial. Objetivo: Recorrer la máxima distancia posible de forma pareja durante 5 minutos continuos. No arranques en sprint los primeros 300m; sostené ritmo firme y cerrá fuerte el último minuto. Al terminar, cargá los metros en la pestaña 'Tests' de la app para actualizar tu VAM.",
+        bloques: [
+          { orden: "EC", ejercicio: "Entrada en Calor Progresiva + Movilidad", series: "12 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" },
+          { orden: "Activación", ejercicio: "Drills Técnicos + 3 Rectas de 60m", series: "3 min", carga: "Progresivo | RPE 6", micro: "30''", macro: "2'" },
+          { orden: "Test", ejercicio: "Test de 5 Minutos (Máxima Distancia Pareja)", series: "5 min continuos", carga: "100% VAM | RPE 9-10", micro: "-", macro: "-" },
+          { orden: "VC", ejercicio: "Vuelta a la Calma + Elongación Suave", series: "10 min", carga: "60% VAM | RPE 3", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m3_s4_c: {
+        nombre: "RC M3-S4 (Cierre) | Est. C: Regenerativo 30'",
+        disciplina: "Running",
+        tipo: "Trote Regenerativo Libre (Estímulo C)",
+        volumenValor: "30",
+        volumenUnidad: "min",
+        indicaciones: "Cierre de Trimestre. Objetivo: Soltar piernas y favorecer la recuperación post-test. Ritmo conversacional libre sin mirar el reloj (RPE 3-4).",
+        bloques: [
+          { orden: "Único", ejercicio: "Trote Regenerativo Libre + Movilidad", series: "30 min", carga: "60% VAM - 65% VAM | RPE 3-4", micro: "-", macro: "-" }
+        ]
+      },
+      rc_m3_s4_f: {
+        nombre: "RC M3-S4 (Cierre) | Fondo Muy Suave 50'",
+        disciplina: "Running",
+        tipo: "Fondo Regenerativo Cierre",
+        volumenValor: "50",
+        volumenUnidad: "min",
+        indicaciones: "Cierre de Trimestre. Objetivo: Base aeróbica muy suave y disfrute. Regla del habla absoluta, ritmo cómodo (60-68% VAM | RPE 3-4). Reportá minutos reales y RPE final. | Ajuste nivel: Inicial 40' | Intermedio: 50' | Avanzado: 60'.",
+        bloques: [
+          { orden: "Único", ejercicio: "Fondo Continuo Muy Suave", series: "50 min", carga: "60% VAM - 68% VAM | RPE 3-4", micro: "-", macro: "-" }
         ]
       }
     };
